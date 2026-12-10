@@ -113,3 +113,6 @@ Report:
 * Known limitations and outstanding qualification requirements.
 
 Stop at the Checkpoint 3 approval gate before beginning Checkpoint 4.
+
+
+Defer real-repository Experiment B setup pending confirmation of corporate content-exclusion and access-control policy equivalence through an approved internal source. Continue Checkpoints 3 and 4 using synthetic fixtures. If confirmation is unavailable by the Friday 1 PM CT cutoff, defer the real-repository comparison and recommend resuming Experiment A under appropriate approved security controls.
