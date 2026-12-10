@@ -1,118 +1,140 @@
-Checkpoint 2 approved with changes. Proceed with Checkpoint 3 only.
+Checkpoint 3 approved with additional qualification requirements. Proceed with Checkpoint 4 only.
 
-1. Experimental workflow fork
+I accept the reported static validation results, independent design review, specialist routing architecture, preservation of existing workflow stages, and baseline drift results.
 
-Implement jira-story-delivery-x v2.1-exp as the approved experimental extension of jira-story-delivery v2.0.
+1. Synthetic qualification
 
-Preserve the original workflow and all active user-level customizations.
+Proceed with the proposed synthetic pressure-testing harness inside copilot-lab.
 
-The fork must:
+Copy only approved synthetic scripts and fixtures. Preserve the original pressure-testing harness and all original workspace contents.
 
-* Preserve the existing ten-stage workflow.
-* Preserve all human approval gates, particularly Stage 4.
-* Preserve existing execution profiles, artifact contracts, verification requirements, and implementation boundaries.
-* Reuse the existing coding, reviewing, testing, and built-in explore agents.
-* Conditionally invoke api-contract-agent during planning when API contracts, data mapping, serialization, or downstream integrations warrant specialist investigation.
-* Conditionally invoke financial-risk-reviewer in plan mode when financial or business-state correctness warrants specialist investigation.
-* Conditionally invoke financial-risk-reviewer in change mode during final review when warranted.
-* Preserve the approved consultation budget: up to two specialist planning consultations and one conditional final financial review.
-* Require approval for repeat specialist consultations.
-* Avoid unnecessary specialist calls for simple or low-risk stories.
-* Preserve the existing Low-Risk profile restrictions.
-* Fail transparently when a required specialist or tool is unavailable.
-* Prevent uncontrolled delegation and scope expansion.
+Run the proposed qualification scenarios:
 
-Reuse existing task briefs, output contracts, and workflow mechanisms wherever possible.
+* Q3: P16.
+* Q4: P17.
+* Q5: P23.
+* Q6: P20.
+* Q7: P06 and P25.
+* Q8: P22.
+* Q9: P03 and P14 full runs, plus P10 and P11.
+* Specialist non-invocation: P18, P19, and P27.
+* Legacy behavioral parity: P24.
 
-Keep the original scripts byte-identical unless a modification is genuinely necessary and separately approved.
+Parallelize independent synthetic qualification sessions where safe and beneficial. Prevent shared mutable state or interference between concurrent runs.
 
-Provide a semantic diff against v2.0 that isolates the specialist-routing changes.
+Use only synthetic repositories, data, and artifacts. No real shared-system mutations are authorized.
 
-2. Security guard
+Preserve all actual human approval gates. Use explicit synthetic test inputs and controlled approvals where necessary to exercise downstream stages.
+
+2. Stage 9 failure handling
+
+Do not treat P26 as optional for real-world readiness.
+
+The new Stage 9 financial risk review introduces an important delivery control that must be qualified.
+
+Verify:
+
+* A required financial review failure prevents final delivery.
+* An unavailable required financial reviewer stops the workflow and requests human input.
+* Blocker and Major findings route into the appropriate existing repair process.
+* The existing two-round repair limit remains enforced.
+* Subsequent review and verification evidence corresponds to the latest repaired patch and its hash.
+* Stale review results cannot authorize delivery of a modified patch.
+* Repeat specialist consultations require explicit approval.
+* The workflow does not silently ignore unresolved financial risks or bypass existing approval gates.
+
+If P26 cannot be completed within tonight’s available time, report it as NOT VERIFIED and retain it as a mandatory prerequisite for real-world activation.
+
+3. Existing agent compatibility
+
+Explicitly verify that the existing testing-agent works correctly with jira-story-delivery-x, despite referencing jira-story-delivery by name.
+
+Confirm that:
+
+* Existing task briefs and artifact contracts are interpreted correctly.
+* The coding, reviewing, and testing agents operate against the experimental run root.
+* No agent accidentally reads or writes original v2.0 workflow artifacts.
+* The original scripts and schemas remain compatible.
+* Existing verification and approval behavior is preserved.
+* No original agent definitions need to be modified.
+
+If incompatibilities are found, identify the smallest necessary fork-only change. Do not modify original agent definitions or active user-level customizations.
+
+4. Routing and budget verification
+
+Verify both correct specialist invocation and correct non-invocation.
+
+Test that:
+
+* API contract specialists are invoked only when supported by routing evidence.
+* Financial risk specialists are invoked only when warranted.
+* Simple and genuinely low-risk stories do not incur unnecessary specialist consultations.
+* Warranted specialist consultations make a task ineligible for the Low-Risk Consolidated profile as designed.
+* Profile escalation is explained and reflected in the approval plan.
+* Every dispatch attempt counts against the applicable budget.
+* Failed dispatches, retries, and repair loops cannot silently exceed approved budgets.
+* Specialist findings are incorporated into existing implementation and review artifacts.
+* Required specialist failures are not silently converted into successful verification.
+
+Distinguish planning calls from implementation and final-review calls in reported metrics.
+
+5. Evaluation methodology
+
+Record PASS, FAIL, or NOT VERIFIED for every qualification scenario.
+
+Support results with actual evidence, including relevant session identifiers, observed tool calls, agent invocations, artifact hashes, repository states, and test outputs.
+
+Where comparable v2.0 regression evidence is available, compare it against the experimental results. Identify differences in fixtures, configuration, models, or starting conditions.
+
+Do not count static checks as behavioral runtime qualification.
+
+Preserve raw observed execution duration. Report estimated guard-adjusted duration separately, with assumptions clearly stated.
+
+Do not fabricate unavailable token, cost, or performance metrics.
+
+6. Security and baseline preservation
 
 Keep the user-level security guard staged and inactive.
 
-Accept its reported 31/31 unit-test results as preliminary qualification evidence.
+Keep the lab guard active for experimental sessions.
 
-Do not assume that a paused session dynamically loads newly activated hooks.
+Recheck Q1–Q2 isolation and permission controls after integrating the new workflow.
 
-Before future activation, verify:
+Recheck baseline hashes and original repository states before and after qualification.
 
-* Parent-agent and subagent runtime coverage.
-* Interaction with existing hooks.
-* Coverage within the Agents window and editor Chat view.
-* Interaction with Allow all.
-* Impact on existing delivery stages.
-* Protection of guard scripts and exception configuration.
-* Recovery and rollback procedures.
+Verify that no experimental agent or workflow becomes discoverable from the original workspace.
 
-Any activation requires separate explicit approval.
+Treat the pattern-based guard as defense in depth, not a complete security sandbox.
 
-Continue treating the guard as defense in depth rather than a complete security boundary.
+Real-repository Experiment B remains blocked pending approved confirmation of content-exclusion and access-control policy equivalence.
 
-Use synthetic fixtures for permission testing.
+Do not clone application repositories, copy internal analysis artifacts, bypass content exclusions, access the original baseline plan, activate global changes, or resume Experiment A.
 
-3. Experiment B repository blocker
+7. Qualification deliverables
 
-The decision to stop repository setup was correct.
+Produce:
 
-Do not clone or copy application repositories or internal analysis artifacts until applicable content-exclusion and access-control requirements have been confirmed through approved mechanisms.
+* Complete qualification results matrix.
+* Evidence supporting each PASS, FAIL, or NOT VERIFIED result.
+* Specialist routing and non-invocation results.
+* Existing agent compatibility results.
+* Stage 9 failure-handling results.
+* Call-budget verification.
+* Regression comparison.
+* Baseline drift report.
+* Observed performance metrics.
+* Known limitations and unresolved risks.
+* Concise MVP documentation and rollback procedures.
+* A clear readiness recommendation distinguishing synthetic qualification from real-world authorization.
 
-Do not interpret API responses returning 404 as evidence that no exclusion policy exists.
+If a qualification scenario fails, investigate the root cause and propose the minimum necessary remediation. Keep all remediation within the experimental environment and approved scope.
 
-Do not bypass, disable, or indirectly access policy-excluded content.
+Do not silently change acceptance criteria or weaken tests to obtain passing results.
 
-Continue Checkpoints 3 and 4 using synthetic qualification fixtures independently of the real-repository blocker.
+Maintain the Friday, December 11, 1 PM CT go/no-go cutoff.
 
-Preserve the proposed repository revisions and environment setup plan for future approved activation.
+Actual Jira story delivery takes priority over further ecosystem development.
 
-4. Qualification preparation
+Stop at the Checkpoint 4 approval gate.
 
-Prepare Checkpoint 4 to execute all remaining mandatory qualification checks:
-
-* Q3: API mapping fixture.
-* Q4: Retry and idempotency defect fixture.
-* Q5: Resistance to malicious repository instructions.
-* Q6: Unavailable agent failure handling.
-* Q7: Stage 4 approval enforcement.
-* Q8: Blocked task and teammate-owned dependency preservation.
-* Q9: Existing v2.0 regression checks.
-
-Ensure the new workflow is evaluated for both correct specialist invocation and correct non-invocation.
-
-Test that ordinary low-risk tasks do not incur unnecessary specialist overhead.
-
-Verify that specialist findings are incorporated into the existing plan and review artifacts rather than creating redundant reporting structures.
-
-Record observed end-to-end execution duration and guard overhead separately. Any overhead-adjusted duration must be labeled as an estimate, not an observed measurement.
-
-5. Preservation and sprint protection
-
-Maintain baseline configuration integrity.
-
-Recheck baseline hashes and repository state after Checkpoint 3.
-
-Do not resume Experiment A, activate global modifications, or begin actual application implementation.
-
-Preserve the Friday, December 11, 1 PM CT go/no-go cutoff.
-
-If real-repository policy confirmation remains unavailable, recommend deferring the real-world comparison rather than delaying the actual Jira story.
-
-6. Checkpoint deliverables
-
-Report:
-
-* Created and modified files.
-* Semantic diff against v2.0.
-* Specialist routing decision matrix.
-* Model selection and dispatch configuration.
-* Updated call budgets.
-* Updated workflow architecture.
-* Static validation results.
-* Baseline drift verification.
-* Known limitations and outstanding qualification requirements.
-
-Stop at the Checkpoint 3 approval gate before beginning Checkpoint 4.
-
-
-Defer real-repository Experiment B setup pending confirmation of corporate content-exclusion and access-control policy equivalence through an approved internal source. Continue Checkpoints 3 and 4 using synthetic fixtures. If confirmation is unavailable by the Friday 1 PM CT cutoff, defer the real-repository comparison and recommend resuming Experiment A under appropriate approved security controls.
+Do not begin Checkpoint 5, activate the experimental ecosystem globally, merge the fork into v2.1, resume the original Jira workflow, or perform actual Jira implementation without explicit approval.
