@@ -1,30 +1,15 @@
-Checkpoint 4 results accepted as a successful experimental milestone, with documented qualification exceptions and a NO-GO decision for real-world activation.
+Additional requirements:
 
-I agree that inconsistent multi-turn PreToolUse hook coverage is a critical release blocker. Neither the lab guard nor the staged user-level guard may be treated as a reliable security boundary.
+* Verify the correction against the cited legacy source and the approved exact-parity requirement. If any explicit business decision conflicts, stop for clarification.
+* Distinguish a missing saved-address row from an actual Data API failure.
+* Preserve per-record failure isolation, cancellation propagation, and safe logging.
+* Test that a successful state lookup takes precedence over the previously saved state ID.
+* Verify conditional DA-3 calls without introducing duplicate or unnecessary lookups.
+* Follow the existing Jira Story Delivery v2.0 repair and verification workflow.
+* Update the affected specification, task briefs, ledger, and verification evidence.
+* Repeat independent specification and quality reviews against the repaired patch, then run full regression testing and final verification.
+* Keep T003 and the outstanding live tests blocked.
+* Preserve the deferred generated-client logging security finding for separate remediation and internal review.
+* Do not commit, push, create PRs, or update Jira or Confluence without explicit approval.
 
-Complete the MVP closeout only.
-
-1. Preserve the experimental v2.1-exp workflow, both specialist agents, qualification evidence, regression results, baseline manifest, documentation, and rollback procedures.
-2. Keep the user-level security guard staged and inactive. Do not activate or merge any experimental customizations.
-3. Mark real-repository Experiment B as deferred, pending approved content-exclusion confirmation and adequate runtime security controls.
-4. Preserve the distinction between unconditional passes, qualified passes, failures, and unverified behavior. In particular, retain the Q3 and legacy parity ledger limitations and the unverified two-round repair ceiling. Reconcile any required scenarios without explicit runtime evidence as NOT VERIFIED.
-5. Update the post-sprint backlog with the following priorities:
-
-* P0: Replace excessive agent permissions with explicit, least-privilege tool allowlists.
-* P0: Investigate multi-turn hook reliability and establish dependable security controls.
-* P0: Confirm corporate repository and content-exclusion policy requirements for Experiment B.
-* P1: Resolve the pre-existing Stage 4 ledger ownership mismatch structurally.
-* P1: Qualify the two-round repair ceiling, specialist closure authority, and current-patch verification.
-* P1: Rerun affected qualification scenarios after remediation.
-* P1: Conduct the controlled real-world comparative evaluation when authorized.
-* P2: Implement the deferred architecture, legacy modernization, debugging, observability, and engineering mentor capabilities where justified.
-* P2: Complete the interactive offline architecture dashboard and expanded documentation.
-
-6. Produce a concise release status and handoff summary identifying completed work, outstanding blockers, next steps, and the exact conditions necessary for activation.
-7. Perform one final baseline integrity check using the approved read-only mechanism.
-
-Do not begin another qualification campaign, modify existing user-level customizations, access application repositories beyond the approved integrity check, resume Experiment A, or begin Jira implementation.
-
-The actual Jira story will be handled separately.
-
-Stop after completing the closeout summary.
+Return the updated final delivery report and stop for commit approval.
